@@ -5,7 +5,7 @@ export default async (request) => {
 
   const body = await request.text();
 
-  // Verify the request really came from Shopify
+  // Verify the request came from Shopify
   const expected = crypto
     .createHmac("sha256", process.env.SHOPIFY_SECRET)
     .update(body, "utf8")
@@ -24,7 +24,7 @@ export default async (request) => {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       embeds: [{
-        title: `🛒 Order #: ${order.label}`,
+        title: `🛒 Order #: ${order.name}`,
         description: items.slice(0, 4000),
         fields: [{ name: "Total", value: `${order.total_price/100} ${order.currency}` }],
       }],
